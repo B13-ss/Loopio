@@ -1,0 +1,1 @@
+export function doesEventNameMatch(p: { event: string; pattern: string }) { if (p.pattern === p.event) return true; if (p.pattern.includes("*")) { const e = p.pattern.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*"); return new RegExp("^" + e + "$").test(p.event); } return false; }

@@ -1,0 +1,2 @@
+export function stableJsonStringify(v: unknown): string { return JSON.stringify(v, (_k, val) => { if (val && typeof val === "object" && !Array.isArray(val)) { return Object.keys(val).sort().reduce<Record<string, unknown>>((a, k) => { a[k] = val[k]; return a; }, {}); } return val; }); }
+export function deepEquals(a: unknown, b: unknown): boolean { if (a === b) return true; if (a == null || b == null || typeof a !== typeof b || typeof a !== "object") return false; return stableJsonStringify(a) === stableJsonStringify(b); }

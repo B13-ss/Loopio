@@ -1,0 +1,50 @@
+{
+  "product": "LOOPIO",
+  "base": "Dittofeed upstream archive supplied in this conversation",
+  "custom": "LOOPIO customization archive supplied in this conversation",
+  "upstream_source_files": 1475,
+  "custom_source_files": 1049,
+  "final_files": 937,
+  "preserved_runtime_workspaces": [
+    "admin-cli",
+    "api",
+    "backend-lib",
+    "dashboard",
+    "emailo",
+    "isomorphic-lib",
+    "lite",
+    "worker"
+  ],
+  "removed": [
+    "packages/docs documentation site",
+    "generated .aistudio artifacts",
+    "unnecessary raster screenshots and image assets",
+    "non-product mock catch-all API route"
+  ],
+  "preserved": [
+    "LICENSE",
+    "NOTICE",
+    "deployment and CI configuration",
+    "Helm charts",
+    "examples",
+    "database schemas and migrations",
+    "SVG branding assets"
+  ],
+  "changes": [
+    "restored upstream runtime files missing from customized archive",
+    "restored upstream Emailo editor",
+    "removed TypeScript build error suppression",
+    "replaced fabricated dashboard KPI values with a live customer count and real analytics component",
+    "added authenticated AI endpoint",
+    "added bounded process-local AI rate limiting",
+    "made preview responses explicit rather than presenting them as live AI output"
+  ],
+  "validation": {
+    "zip_integrity": "passed",
+    "source_presence": "checked",
+    "typescript_build": "not run: Yarn 4.1.1 could not be downloaded because network/DNS access was unavailable",
+    "runtime_integration": "not certified; requires dependency installation and live PostgreSQL, ClickHouse, Temporal, and provider configuration",
+    "typescript_syntax": "passed for the three modified TypeScript/TSX files",
+    "full_typecheck_and_build": "not run: Yarn 4.1.1 download blocked by DNS/network"
+  }
+}

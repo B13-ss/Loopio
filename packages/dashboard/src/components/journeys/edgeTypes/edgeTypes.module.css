@@ -1,0 +1,29 @@
+.edgeTextContainer {
+  cursor: pointer;
+  pointer-events: all;
+  stroke: #b4f82b;
+  fill: #0b0e11;
+}
+
+.edgeTextContainer:hover {
+  fill: #1e293b;
+}
+
+.addNodeText {
+  user-select: none;
+  fill: #b4f82b;
+  font-weight: 700;
+}
+
+.edgePath {
+  fill: none;
+  stroke: #334155;
+  stroke-width: 1.75;
+}
+
+.nodeDropzone {
+  stroke-dasharray: 5;
+  fill: rgba(180, 248, 43, 0.14);
+  stroke-width: 1.5px;
+  stroke: #65a30d;
+}

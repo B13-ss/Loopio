@@ -1,0 +1,16 @@
+LOOPIO — Intelligent Connections. Meaningful Growth.
+Copyright (c) 2026 Loopio
+
+This product is derived from Dittofeed (https://github.com/dittofeed/dittofeed),
+an open-source customer engagement platform originally developed by
+Idea Market inc. (Max Gurewitz, Chandler Craig, and contributors),
+licensed under the MIT License.
+
+Summary of LOOPIO customizations on top of Dittofeed:
+- Brand identity assets (SVG/PNG logos, favicons, README showcase banners)
+- Theme palette (#0B0E11 dark surface, #B4F82B accent) and dashboard metadata
+- AI assistant UI drawer and authenticated /api/ai/assistant endpoint
+- ClickHouse lite memory configuration and Next.js redirect/react-is alignment
+- Updated README, badges, and open-source licensing attribution
+
+The full text of the MIT License is provided in the LICENSE file in the root directory.

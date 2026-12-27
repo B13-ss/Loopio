@@ -1,0 +1,36 @@
+{
+  "product": "LOOPIO Unified Pro",
+  "version": "0.0.3",
+  "base_sources": {
+    "primary_customized_source": "LOOPIO-Full-Source.zip (937 files)",
+    "upstream_reference_merged": "Loopio-new.zip (Dittofeed upstream, 1328 files)"
+  },
+  "merged_from_upstream": [
+    "packages/docs (397 documentation files)",
+    "packages/emailo/README.md"
+  ],
+  "excluded_stale_files": [
+    "yarn.lock.backup",
+    "Dittofeed upstream raster logos replaced by LOOPIO brand assets"
+  ],
+  "preserved_from_loopio_full_source": [
+    "All 8 runtime workspaces (admin-cli, api, backend-lib, dashboard, emailo, isomorphic-lib, lite, worker)",
+    "LOOPIO branding palette (#0B0E11 / #B4F82B) and LoopioLogo.tsx",
+    "LoopioAiAssistant.tsx and authenticated /api/ai/assistant.page.ts",
+    "Fixed Next.js root redirect and react-is 18.3.1 alignment",
+    "packages/backend-lib/clickhouse_config.lite.xml and Docker memory limits",
+    ".env.example and render.yaml deployment warning"
+  ],
+  "upgraded_deliverables": [
+    "README.md with centered logo banner, Shields.io badges, dashboard showcase, architecture table, quick start, and attribution",
+    "LICENSE preserving MIT License with both upstream (Idea Market inc., 2023) and Loopio (2026) copyrights",
+    "NOTICE detailing Dittofeed attribution and summary of LOOPIO customizations",
+    "assets/loopio-logo.png and assets/loopio-dashboard.png",
+    "packages/dashboard/public/logo.png, favicon.png, and multi-size favicon.ico generated from official LOOPIO logo"
+  ],
+  "final_file_count_before_report": 1339,
+  "validation": {
+    "zip_integrity": "verified via Python zipfile.testzip()",
+    "full_build_note": "Full TypeScript/Next.js build requires online Yarn 4.1.1 install and live PostgreSQL/ClickHouse/Temporal services"
+  }
+}

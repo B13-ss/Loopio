@@ -1,0 +1,8 @@
+import { ChannelType, EmailContentsType, EmailProviderType, InternalEventType } from "./types";
+const L: Record<string, string> = { [EmailProviderType.SendGrid]: "SendGrid", [EmailProviderType.AmazonSes]: "Amazon SES", [EmailProviderType.PostMark]: "Postmark", [EmailProviderType.Resend]: "Resend", [EmailProviderType.Smtp]: "SMTP", [EmailProviderType.MailChimp]: "Mailchimp Transactional", [EmailProviderType.Gmail]: "Gmail", [EmailProviderType.Test]: "Test" };
+export const emailProviderLabel = (t: string) => L[t] ?? t;
+export const isEmailProviderType = (v: unknown): v is EmailProviderType => typeof v === "string" && Object.values(EmailProviderType).includes(v as EmailProviderType);
+export const isWorkspaceWideProvider = (t: unknown) => t === EmailProviderType.Gmail;
+export const isEmailEvent = (e: string) => [InternalEventType.EmailBounced, InternalEventType.EmailClicked, InternalEventType.EmailDelivered, InternalEventType.EmailDropped, InternalEventType.EmailMarkedSpam, InternalEventType.EmailOpened, InternalEventType.EmailProcessed].includes(e as InternalEventType);
+export const getEmailContentsType = (d: { emailContentsType?: EmailContentsType }) => d?.emailContentsType ?? EmailContentsType.Code;
+export function defaultEmailDefinition({ emailContentsType = EmailContentsType.Code, from = "hello@example.com", subject = "Hello", body = "<p>Hello!</p>" }: any = {}) { return emailContentsType === EmailContentsType.LowCode ? { type: ChannelType.Email, emailContentsType, from, subject, body: { type: "doc", content: [{ type: "paragraph", content: [{ type: "text", text: "Hello!" }] }] } } : { type: ChannelType.Email, from, subject, body }; }
